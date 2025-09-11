@@ -25,8 +25,8 @@
      inkscape:document-units="mm"
      showgrid="true"
      inkscape:zoom="2.8970539"
-     inkscape:cx="270.44716"
-     inkscape:cy="468.57948"
+     inkscape:cx="402.47784"
+     inkscape:cy="525.87907"
      inkscape:window-width="2880"
      inkscape:window-height="1514"
      inkscape:window-x="2869"
@@ -314,7 +314,7 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:1.1;font-family:Quicksand;-inkscape-font-specification:Quicksand;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.5"
          x="55"
          y="175.19328"
-         id="tspan94">De små . før de siste siffrene fremviser at det er sillingpunkt mellom km og meter &quot;regime&quot;</tspan></text>
+         id="tspan94">De små . før de siste siffrene fremviser at det er skillingpunkt mellom km og meter &quot;regime&quot;</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;line-height:1.1;font-family:Quicksand;-inkscape-font-specification:Quicksand;text-align:end;writing-mode:lr-tb;direction:ltr;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.499999;stroke-linecap:round;stroke-dashoffset:0.185158"
@@ -409,41 +409,27 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.27143px;line-height:1.1;font-family:Quicksand;-inkscape-font-specification:Quicksand;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.415072;stroke-linecap:round;stroke-dashoffset:0.185158"
-       x="22.046247"
-       y="103.64959"
-       id="text65"
+       x="37.021149"
+       y="103.5397"
+       id="text65-8-8"
        transform="scale(0.89842706,1.1130564)"><tspan
          sodipodi:role="line"
-         id="tspan65"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.27143px;font-family:'Coming Soon';-inkscape-font-specification:'Coming Soon';stroke-width:0.415073"
-         x="22.046247"
-         y="103.64959">3<tspan
-   style="font-size:1.20045px;stroke-width:0.415073"
-   id="tspan70"> </tspan>3<tspan
-   style="font-size:2.82222px"
-   id="tspan73"> </tspan>1<tspan
-   style="font-size:2.46944px"
-   id="tspan74"> </tspan>2</tspan></text>
+         id="tspan65-3-3"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.27143px;font-family:Sono;-inkscape-font-specification:Sono;stroke-width:0.415073"
+         x="37.021149"
+         y="103.5397">67148</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.27143px;line-height:1.1;font-family:Quicksand;-inkscape-font-specification:Quicksand;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.415072;stroke-linecap:round;stroke-dashoffset:0.185158"
-       x="36.964405"
-       y="103.67018"
-       id="text65-8"
+       x="21.931084"
+       y="103.52505"
+       id="text65-8-8-8"
        transform="scale(0.89842706,1.1130564)"><tspan
          sodipodi:role="line"
-         id="tspan65-3"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.27143px;font-family:'Coming Soon';-inkscape-font-specification:'Coming Soon';stroke-width:0.415073"
-         x="36.964405"
-         y="103.67018">6<tspan
-   style="font-size:1.62983px;stroke-width:0.415073"
-   id="tspan69-1"> </tspan>7<tspan
-   style="font-size:3.88056px;stroke-width:0.415073"
-   id="tspan66-0"> </tspan>1<tspan
-   style="font-size:1.41111px"
-   id="tspan75"> </tspan>4<tspan
-   style="font-size:1.41111px"
-   id="tspan76"> </tspan>8</tspan></text>
+         id="tspan65-3-3-2"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.27143px;font-family:Sono;-inkscape-font-specification:Sono;stroke-width:0.415073"
+         x="21.931084"
+         y="103.52505">3312</tspan></text>
     <path
        style="display:inline;fill:none;fill-opacity:1;stroke:#1a1a1a;stroke-width:0.3;stroke-linecap:round;stroke-dasharray:0,1.44000006,0.0003,6.00000024;stroke-dashoffset:0.30000001;stroke-opacity:1"
        d="M 27.403198,116.06734 H 30.4032"
