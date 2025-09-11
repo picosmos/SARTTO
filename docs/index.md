@@ -1,3 +1,3 @@
-# SARTTO
+# SARTTO - men bedre
 
-test 123
+Laste ned den nyeste versjonen: https://github.com/picosmos/SARTTO/releases
