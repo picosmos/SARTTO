@@ -1,9 +1,9 @@
 #!/bin/bash
 
 SVG_PATH="$(pwd)/sartto.svg"
-DETAILED_TARGET_PATH="$(pwd)/sartto-detailed.pdf"
-DETAILED_WITH_SUM_TARGET_PATH="$(pwd)/sartto-detailed-with-sums.pdf"
-COMPACT_TARGET_PATH="$(pwd)/sartto-compact.pdf"
+DETAILED_TARGET_PATH="$(pwd)/sartto-detaljert.pdf"
+DETAILED_WITH_SUM_TARGET_PATH="$(pwd)/sartto-detaljert-med-sum.pdf"
+COMPACT_TARGET_PATH="$(pwd)/sartto-kompakt.pdf"
 
 
 FONTS_DIR="$HOME/.local/share/fonts"
@@ -42,7 +42,7 @@ ensure_installed_fonts() {
 
     find "$(pwd)/Assets/Fonts" -name "*.ttf" -type f | while read font_file; do
         echo "Installing: $(basename "$font_file")"
-        cp -n "$font_file" "$FONTS_DIR/"
+        cp --update=none "$font_file" "$FONTS_DIR/"
     done
 
     echo "Rebuilding font cache..."
@@ -54,11 +54,11 @@ ensure_installed_fonts() {
 export_pdfs(){
     echo "Exporting PDFs..."
 
-    inkscape "$SVG_PATH" --actions="select-by-id:TableContentDetailed; select-by-id:TableContentDetailedSumLines; select-by-id:TableContentCompact; object-set-attribute:style, display:none; select-clear; select-by-id:TableContentDetailed; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_TARGET_PATH"
+    inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-detaljert; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_TARGET_PATH"
 
-    inkscape "$SVG_PATH" --actions="select-by-id:TableContentDetailed; select-by-id:TableContentDetailedSumLines; select-by-id:TableContentCompact; object-set-attribute:style, display:none; select-clear; select-by-id:TableContentDetailed; select-by-id:TableContentDetailedSumLines; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_WITH_SUM_TARGET_PATH"
+    inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_WITH_SUM_TARGET_PATH"
 
-    inkscape "$SVG_PATH" --actions="select-by-id:TableContentDetailed; select-by-id:TableContentDetailedSumLines; select-by-id:TableContentCompact; object-set-attribute:style, display:none; select-clear; select-by-id:TableContentCompact; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$COMPACT_TARGET_PATH"
+    inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$COMPACT_TARGET_PATH"
 
     echo "PDF export completed!"
 }
