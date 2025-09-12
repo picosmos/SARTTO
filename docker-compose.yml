@@ -1,0 +1,13 @@
+services:
+  sartto-exporter:
+    build: .
+    container_name: sartto-pdf-exporter
+    volumes:
+      - repository:/repository
+      - export:/export
+
+volumes:
+  repository:
+    driver: local
+  export:
+    driver: local
