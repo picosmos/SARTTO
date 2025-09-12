@@ -15,24 +15,12 @@ ensure_installed_inkscape() {
         return 0
     fi
     
-    echo "Inkscape not found. Installing via snap..."
+    echo "Inkscape not found."
+    exit 1
     
-    # Check if snap is available
-    if ! command -v snap &> /dev/null; then
-        echo "Error: snap is not available on this system."
-        echo "Please install inkscape manually or install snapd first."
-        exit 1
-    fi
-    
-    # Install inkscape via snap
-    sudo snap install inkscape --classic --quiet
-    
-    if command -v inkscape &> /dev/null; then
-        echo "Inkscape installation completed successfully!"
-    else
-        echo "Error: Inkscape installation failed."
-        exit 1
-    fi
+    # sudo add-apt-repository ppa:inkscape.dev/stable
+    # sudo apt-get update
+    # sudo apt install inkscape
 }
 
 ensure_installed_fonts() {
