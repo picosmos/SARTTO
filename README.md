@@ -47,6 +47,7 @@ We've created a semi-automatic helper-system using docker for reliable exporting
    ```bash
    docker-compose build --no-cache
    ```
+   Be aware that building the docker image may take some time as it will install inkscape and some libraries needed.
 3. Run the docker image.
    ```bash
    docker-compose up

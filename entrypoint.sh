@@ -1,6 +1,11 @@
 #!/bin/bash
 
 FONTS_DIR="/root/.local/share/fonts"
+SVG_PATH="/repository/sartto.svg"
+EXPORT_DIRECTORY="/export"
+DETAILED_TARGET_PATH="$EXPORT_DIRECTORY/sartto-detaljert.pdf"
+DETAILED_WITH_SUM_TARGET_PATH="$EXPORT_DIRECTORY/sartto-detaljert-med-sum.pdf"
+COMPACT_TARGET_PATH="$EXPORT_DIRECTORY/sartto-kompakt.pdf"
 
 ensure_installed_fonts() {
     echo "Installing fonts from Assets/Fonts/ directory..."
@@ -14,25 +19,24 @@ ensure_installed_fonts() {
 
     echo "Rebuilding font cache..."
     fc-cache -fv
+    
+    # Verify font installation
+    echo "Available fonts: $(fc-list | wc -l)"
+    echo "Sample fonts:"
+    fc-list | head -5
 
     echo "Font installation completed!"
 }
 
-export_pdfs(){
-    echo "Exporting PDFs..."
-    
-    SVG_PATH="/repository/sartto.svg"
-    DETAILED_TARGET_PATH="/export/sartto-detaljert.pdf"
-    DETAILED_WITH_SUM_TARGET_PATH="/export/sartto-detaljert-med-sum.pdf"
-    COMPACT_TARGET_PATH="/export/sartto-kompakt.pdf"
-
+function export_pdfs() {
+    echo "=== Exporting detailed PDF ==="
     inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-detaljert; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_TARGET_PATH"
-
+    
+    echo "=== Exporting detailed with sum PDF ==="
     inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_WITH_SUM_TARGET_PATH"
-
+    
+    echo "=== Exporting compact PDF ==="
     inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$COMPACT_TARGET_PATH"
-
-    echo "PDF export completed!"
 }
 
 # Main execution
@@ -47,6 +51,15 @@ fi
 
 # Install fonts on every startup
 ensure_installed_fonts
+
+# Test Inkscape functionality
+echo "Testing Inkscape..."
+inkscape --version
+echo "Inkscape test completed."
+
+# Clean up any existing PDF files in export directory
+echo "Cleaning up existing PDF files..."
+rm -f /export/*.pdf
 
 # Run the PDF export
 export_pdfs
