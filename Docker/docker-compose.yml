@@ -1,7 +1,8 @@
+name: "sartto-exporter"
 services:
   sartto-exporter:
     build: .
-    container_name: sartto-pdf-exporter
+    container_name: sartto-exporter
     volumes:
       - repository:/repository
       - export:/export
