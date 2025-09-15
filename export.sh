@@ -1,3 +1,5 @@
+#!/bin/bash
+
 # Check if Docker is installed
 if ! command -v docker &> /dev/null; then
     echo "Error: Docker is not installed or not in PATH"

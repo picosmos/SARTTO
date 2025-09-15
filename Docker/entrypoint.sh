@@ -29,14 +29,21 @@ ensure_installed_fonts() {
 }
 
 function export_pdfs() {
-    echo "=== Exporting detailed PDF ==="
+    echo "=== Exporting detailed PDF from sartto.svg ==="
     inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-detaljert; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_TARGET_PATH"
     
-    echo "=== Exporting detailed with sum PDF ==="
+    echo "=== Exporting detailed with sum PDF from sartto.svg ==="
     inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$DETAILED_WITH_SUM_TARGET_PATH"
     
-    echo "=== Exporting compact PDF ==="
+    echo "=== Exporting compact PDF from sartto.svg ==="
     inkscape "$SVG_PATH" --actions="select-by-id:tabell-innhold-detaljert; select-by-id:tabell-innhold-detaljert-sum-linjer; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:none; select-clear; select-by-id:tabell-innhold-kompakt; object-set-attribute:style, display:inline" --export-type="pdf" --export-filename="$COMPACT_TARGET_PATH"
+
+    echo "=== Exporting other svg files ==="
+    find /repository -name "*.svg" -not -name "sartto.svg" -type f | while read svg_file; do
+        filename=$(basename "$svg_file" .svg)
+        echo "Exporting: $svg_file -> $EXPORT_DIRECTORY/${filename}.pdf"
+        inkscape "$svg_file" --export-type="pdf" --export-filename="$EXPORT_DIRECTORY/${filename}.pdf"
+    done
 }
 
 # Main execution
