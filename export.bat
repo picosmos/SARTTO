@@ -34,12 +34,12 @@ REM Check if the container exists but is stopped
 docker ps -a --format "table {{.Names}}" | findstr /c:"sartto-exporter" >nul 2>&1
 if %errorlevel% equ 0 (
     echo == Container 'sartto-exporter' exists but is stopped, starting it ==
-    docker compose up
+    docker compose up --abort-on-container-exit
 ) else (
     echo == Building Docker image ==
     docker compose build
     echo == Creating and starting Docker containers ==
-    docker compose up
+    docker compose up --abort-on-container-exit
 )
 
 cd ..
